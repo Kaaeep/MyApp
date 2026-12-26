@@ -161,7 +161,7 @@ nav button{flex:1;border:0;background:none;color:var(--soft);font:700 12px Tajaw
 <script>
 KEYS.push('ui','color');
 let ui=Object.assign({cols:2,shape:'',nav:true,font:'Tajawal',start:'',hide:[],daily:true},load('ui',{}));
-const setUi=(k,v)=>{ui[k]=v;save('ui',ui);look();settings()};
+let setUi=(k,v)=>{ui[k]=v;save('ui',ui);look();settings()};
 const names={info:'معلوماتي',social:'التواصل',deen:'الإسلامي',notes:'النوتة',tasks:'المهام',money:'المصروفات',plan:'الجدول',tools:'الأدوات'};
 const bar=document.body.appendChild(document.createElement('nav'));
 function navDraw(){const h=location.hash.slice(1)||'home';bar.hidden=!ui.nav;bar.innerHTML=[['home','⌂','الرئيسية'],['deen','☪','الإسلامي'],['find','⌕','بحث'],['tasks','✓','المهام'],['set','⚙','الإعدادات']].map(x=>`<button class="${h==x[0]?'on':''}" onclick="location.hash='${x[0]}'"><b>${x[1]}</b>${x[2]}</button>`).join('')}
@@ -391,5 +391,16 @@ for(const p of app.querySelectorAll(':scope>p'))p.remove();app.insertAdjacentHTM
 const route8=route;route=function(){const[k,t,s]=location.hash.slice(1).split('~');if(k=='deen'&&t){tab=t;sura=s===undefined?-1:+s;deen();add(['asma','qdua','picks','qsearch','occ'].map(x=>card(x,...extra[x])).join(''));navDraw();scrollTo(0,0);if(goMark){goMark=0;document.querySelector('.ay.m')?.scrollIntoView({block:'center'})}}else route8();
 for(const b of app.querySelectorAll('.tabs button')){const m=b.getAttribute('onclick')?.match(/tab='(\w+)'/);if(m)b.onclick=()=>location.hash='deen~'+m[1],b.removeAttribute('onclick')}};
 onhashchange=route;look();route();
+</script>
+<script>
+if(!P.page)P.page={};
+const route9=route;route=function(){route9();const k=location.hash.slice(1).split('~')[0];
+if(!k){for(const b of app.querySelectorAll('.tile')){const s=P.page[b.getAttribute('onclick').split("'")[1]];if(s?.name)for(const n of b.childNodes)if(n.nodeType==3&&n.textContent.trim())n.textContent=s.name}app.style.zoom='';return}
+const s=P.page[k]||{};app.style.zoom=s.zoom||'';const t=app.querySelector('h2');if(t&&s.name)t.textContent=s.name;if(t)t.style.color=s.color||'';
+if(k=='set'||!t)return;
+app.insertAdjacentHTML('beforeend',`<details class="sec"><summary>⚙ إعدادات هذا القسم</summary><div class="box"><label>اسم القسم<input value="${esc(s.name||t.textContent)}" onchange="pset('${k}','name',this.value.trim())"></label><label>حجم العرض<select onchange="pset('${k}','zoom',this.value)">${[['','عادي'],['0.9','صغير'],['1.15','كبير'],['1.3','أكبر']].map(o=>`<option value="${o[0]}" ${(s.zoom||'')==o[0]?'selected':''}>${o[1]}</option>`).join('')}</select></label><label class="row">لون العنوان<input type="color" style="width:70px;height:44px" value="${s.color||'#1d3f8f'}" onchange="pset('${k}','color',this.value)"></label><button class="b g" onclick="delete P.page['${k}'];keepP();route()">إرجاع الافتراضي</button></div></details>`)};
+function pset(k,n,v){(P.page[k]||(P.page[k]={}))[n]=v;keepP();route()}
+const set8=settings;settings=function(){set8();for(const p of app.querySelectorAll(':scope>p'))p.remove();app.insertAdjacentHTML('beforeend','<p>الإصدار 11</p>')};
+onhashchange=route;route();
 </script>
 </body></html>

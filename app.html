@@ -319,4 +319,47 @@ const route6=route;route=function(){route6();const k=location.hash.slice(1);if(h
 if(k=='info'){const m=fold([...app.querySelectorAll(':scope>.box')].map((b,i)=>[i?b.textContent.includes('النسبة')?'🧮 الحاسبة':b.textContent.includes('سيرة')?'📄 السيرة الذاتية':'📚 المستندات':'👤 بياناتي الأساسية',b]));const l=$('list');if(l&&m['📚 المستندات'])m['📚 المستندات'].append(l);app.querySelector(':scope>h3')?.remove()}};
 onhashchange=route;look();route();
 </script>
+<style>
+.grid[style*=--n]{grid-template-columns:repeat(var(--n),minmax(0,1fr))!important}.tight .tile{font-size:11px;padding:14px 2px 8px;overflow-wrap:anywhere}.tight .tile svg{width:32px;height:32px}.tight .tile span{font-size:26px!important}
+.id.flat{background:var(--lapis)}.id.glass{background:var(--card);color:var(--ink);border:2px solid var(--teal)}.id.pat{background:radial-gradient(#fff3 2px,transparent 2px) 0 0/16px 16px,linear-gradient(135deg,var(--lapis),var(--teal))}
+.w{width:100%;display:flex;flex-wrap:wrap;gap:6px}.w span{background:#8883;border-radius:99px;padding:2px 10px;font-size:13px}.box{border-radius:var(--rad,20px)}
+.names{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.names div{background:var(--card);border:1px solid var(--line);border-radius:14px;text-align:center;font:20px/2.4 Amiri}
+</style>
+<script>
+const wd=Object.assign({clock:1,hijri:1,prayer:1,stats:1,water:0,style:'',text:''},load('wd',{}));KEYS.push('wd');
+const W=(k,v)=>{wd[k]=v;save('wd',wd)};
+const times0=times;times=function(d){return times0(d).map(([n,s])=>{const m=(mins(s)+((X.off||{})[n]||0)+1440)%1440;return[n,(Math.floor(m/60)%12||12)+':'+String(m%60).padStart(2,'0')+(m<720?' ص':' م')]})};
+const hj=(d,o)=>new Intl.DateTimeFormat('ar-EG-u-ca-islamic-umalqura',o||{day:'numeric',month:'long',year:'numeric'}).format(d);
+function hparts(d){const p=new Intl.DateTimeFormat('en-u-ca-islamic-umalqura',{day:'numeric',month:'numeric'}).formatToParts(d),g=t=>+p.find(x=>x.type==t).value;return g('day')+'/'+g('month')}
+const plain=s=>s.replace(/[\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g,'').replace(/[أإآٱ]/g,'ا');
+const ayah=(s,a)=>`<div class="box"><div class="q">${Q[s-1][1][a-1]}</div><small>${Q[s-1][0]} ${a}</small> <button class="b g" onclick="App.share(Q[${s-1}][1][${a-1}])">📤</button></div>`;
+Object.assign(extra,{asma:['✨','أسماء الله الحسنى'],qdua:['🤲','أدعية قرآنية'],picks:['📖','آيات وسور مختارة'],qsearch:['🔎','البحث في القرآن'],occ:['🌙','المناسبات الإسلامية']});
+pages.asma=()=>'<div class="names">'+'الله الرحمن الرحيم الملك القدوس السلام المؤمن المهيمن العزيز الجبار المتكبر الخالق البارئ المصور الغفار القهار الوهاب الرزاق الفتاح العليم القابض الباسط الخافض الرافع المعز المذل السميع البصير الحكم العدل اللطيف الخبير الحليم العظيم الغفور الشكور العلي الكبير الحفيظ المقيت الحسيب الجليل الكريم الرقيب المجيب الواسع الحكيم الودود المجيد الباعث الشهيد الحق الوكيل القوي المتين الولي الحميد المحصي المبدئ المعيد المحيي المميت الحي القيوم الواجد الماجد الواحد الصمد القادر المقتدر المقدم المؤخر الأول الآخر الظاهر الباطن الوالي المتعالي البر التواب المنتقم العفو الرؤوف مالك_الملك ذو_الجلال_والإكرام المقسط الجامع الغني المغني المانع الضار النافع النور الهادي البديع الباقي الوارث الرشيد الصبور'.split(' ').map(n=>`<div>${n.replace(/_/g,' ')}</div>`).join('')+'</div>';
+pages.qdua=()=>[[2,201],[2,286],[3,8],[14,40],[17,24],[20,114],[21,87],[25,74],[28,24]].map(x=>ayah(...x)).join('');
+pages.picks=()=>`<h3>آية الكرسي</h3>${ayah(2,255)}<h3>خواتيم البقرة</h3>${ayah(2,285)}${ayah(2,286)}<div class="box">${[['الكهف',17],['يس',35],['الرحمن',54],['الواقعة',55],['الملك',66]].map(x=>btn('سورة '+x[0],`tab='quran';sura=${x[1]};location.hash='deen'`)).join('')}</div>`;
+pages.qsearch=()=>`<input placeholder="اكتب كلمة ثم اضغط بحث" id="qs">${btn('بحث',"const q=plain($('qs').value.trim()),r=[];if(q)Q.forEach((s,i)=>s[1].forEach((v,j)=>plain(v).includes(q)&&r.push([i+1,j+1])));$('qr').innerHTML='<p>النتائج: '+r.length+'</p>'+r.slice(0,50).map(x=>ayah(...x)).join('')")}<div id="qr"></div>`;
+pages.occ=()=>{const want={'1/9':'أول رمضان','1/10':'عيد الفطر','9/12':'يوم عرفة','10/12':'عيد الأضحى','1/1':'رأس السنة الهجرية','10/1':'عاشوراء'},r=[];for(let i=0;i<380&&r.length<6;i++){const d=new Date(Date.now()+i*864e5),n=want[hparts(d)];if(n)r.push(`<div class="box row"><b>${n}</b><span>${d.toLocaleDateString('ar-EG')}<br><small>${i?'بعد '+i+' يومًا':'اليوم'}</small></span></div>`)}return r.join('')+'<small>حسب تقويم أم القرى، وقد يختلف إعلان مصر بيوم.</small>'};
+const home6=home;home=function(){home6();for(const g of app.querySelectorAll('.grid')){g.classList.remove('c3');if(ui.cols>2){g.style.setProperty('--n',ui.cols);g.classList.toggle('tight',ui.cols>3)}}
+const c=app.querySelector('.id');if(wd.style)c.classList.add(wd.style);const n=new Date,cup=X.wd==n.toDateString()?X.wc:0;
+c.insertAdjacentHTML('beforeend',`<div class="w">${wd.text?`<span>💬 ${esc(wd.text)}</span>`:''}${wd.clock?'<span id="now"></span>':''}${wd.hijri?`<span>🌙 ${hj(n)}</span>`:''}${wd.prayer?`<span>🕌 ${next()}</span>`:''}${wd.stats?`<span>✅ ${tasks.filter(t=>!t.done).length} مهام</span><span>💰 ${money.filter(m=>m.d==n.toLocaleDateString('ar-EG')).reduce((s,m)=>s+m.v,0)} اليوم</span>`:''}${wd.water?`<span>💧 ${cup}/8</span>`:''}</div>`);tick2();
+app.insertAdjacentHTML('beforeend',`<h3 class="cat">⚡ اختصارات</h3><div class="chips">${[['l-homework','📝 واجب'],['money','💰 مصروف'],['l-shop','🛒 مشتريات'],['worship','🕋 عبادات'],['qsearch','🔎 القرآن'],['water','💧 ماء']].map(x=>btn(x[1],`location.hash='${x[0]}'`)).join('')}</div>${new Date().getDay()==5?card('picks','📖','يوم الجمعة: سورة الكهف'):''}`)};
+function tick2(){const e=$('now');if(e)e.textContent='🕒 '+new Date().toLocaleTimeString('ar-EG',{hour:'numeric',minute:'2-digit'})}setInterval(tick2,15000);
+const set6=settings;settings=function(){set6();const cs=[...app.querySelectorAll('select')].find(e=>e.getAttribute('onchange')?.includes("'cols'"));for(const n of[4,5])cs.add(new Option(n,n,false,ui.cols==n));
+const tog=(k,l)=>`<label class="row">${l}<input type="checkbox" style="width:auto" ${wd[k]?'checked':''} onchange="W('${k}',this.checked?1:0)"></label>`;
+for(const[t,h]of[['🪪 البطاقة العلوية',`${tog('clock','الساعة')}${tog('hijri','التاريخ الهجري')}${tog('prayer','الصلاة القادمة')}${tog('stats','المهام ومصروف اليوم')}${tog('water','أكواب الماء')}<select onchange="W('style',this.value)">${[['','متدرجة'],['flat','لون واحد'],['glass','فاتحة بإطار'],['pat','منقوشة']].map(o=>`<option value="${o[0]}" ${wd.style==o[0]?'selected':''}>${o[1]}</option>`).join('')}</select><input placeholder="عبارة تظهر في البطاقة" value="${esc(wd.text)}" onchange="W('text',this.value)">`],['🕌 ضبط مواقيت الصلاة (بالدقائق)',['الفجر','الظهر','العصر','المغرب','العشاء'].map(p=>`<label class="row">${p}<input type="number" style="width:90px" value="${(X.off||{})[p]||0}" onchange="(X.off||(X.off={}))['${p}']=+this.value;keep();sync()"></label>`).join('')],['📐 الحواف',`<input type="range" min="0" max="36" value="${X.rad??20}" oninput="X.rad=+this.value;keep();rad()">`]])app.insertAdjacentHTML('beforeend',`<details class="sec"><summary>${t}</summary><div class="box">${h}</div></details>`);
+for(const p of app.querySelectorAll(':scope>p'))p.remove();app.insertAdjacentHTML('beforeend','<p>الإصدار 9</p>')};
+function rad(){document.documentElement.style.setProperty('--rad',(X.rad??20)+'px')}
+const add=h=>app.insertAdjacentHTML('beforeend',h);
+function filt(v){for(const b of app.querySelectorAll(':scope>.box'))if(!b.querySelector('textarea,input'))b.hidden=!b.textContent.includes(v)}
+const route7=route;route=function(){route7();const k=location.hash.slice(1);
+if(k=='deen')add('<h3 class="cat">المزيد</h3>'+['asma','qdua','picks','qsearch','occ'].map(x=>card(x,...extra[x])).join(''));
+if(k.startsWith('l-')){const n=k.slice(2);app.querySelector('.chips').insertAdjacentHTML('beforebegin',`<input placeholder="🔍 بحث في القسم" oninput="filt(this.value)">${btn('ترتيب أبجدي',`L('${n}').sort((a,b)=>a.v[0].localeCompare(b.v[0],'ar'));keep();route()`)}${btn('📤 مشاركة القائمة',`App.share(L('${n}').map(r=>r.v.join(' - ')).join('\\n'))`)}`)}
+if(k=='notes')add(['📚 محاضرة\nالمادة:\nأهم النقاط:','💼 اجتماع\nالحضور:\nالقرارات:','💻 مشكلة برمجية\nالخطأ:\nالحل:'].map(t=>btn('قالب '+t.split('\n')[0],`notes.unshift(${esc(JSON.stringify(t))});save('notes',notes);route()`)).join('')+btn('📤 مشاركة كل الملاحظات',"App.share(notes.join('\\n---\\n'))"));
+if(k=='money')add(btn('📤 مشاركة كشف المصروفات',"App.share(money.map(m=>m.d+' '+m.t+' '+m.v).join('\\n'))")+card('charts','📈','الرسوم البيانية'));
+if(k=='tasks'){const d=tasks.filter(t=>t.done).length;add(`<div class="box">الإنجاز ${d}/${tasks.length}<progress style="width:100%" max="${tasks.length||1}" value="${d}"></progress></div>`+btn('حذف المهام المنجزة',"sure(this,()=>{tasks=tasks.filter(t=>!t.done);save('tasks',tasks);route()})")+card('cal','🗓️','التقويم'))}
+if(k=='plan')add(btn('📤 مشاركة الجدول',"App.share(days.map((d,i)=>d+': '+(table[i]||'-')).join('\\n'))"));
+if(k=='tools')add(`<div class="box" style="text-align:center"><h3>عداد عام</h3><h1 id="cn">0</h1>${btn('+1',"$('cn').textContent++")}${btn('-1',"$('cn').textContent--")}</div>`+card('conv','🔄','التحويلات')+card('health','❤️','الصحة والحساب'));
+if(k=='social')add(Object.entries(social).filter(x=>x[1]).map(([n,v])=>btn('📤 مشاركة '+n,`App.share(social['${n}'])`)).join(''))};
+onhashchange=route;rad();route();
+</script>
 </body></html>

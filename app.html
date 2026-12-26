@@ -34,7 +34,7 @@ function alertBox(t){app.insertAdjacentHTML('afterbegin',`<div class="box">${t}<
 let me=load('me',{}),social=load('social',{}),notes=load('notes',[]),tab='times',city=load('city',0);
 const $=id=>document.getElementById(id);
 function sure(btn,fn){if(btn.dataset.s)return fn();btn.dataset.s=1;btn.textContent='تأكيد الحذف؟'}
-const head=t=>`<div class="row"><h2>${t}</h2><button class="b g" onclick="location.hash='home'">رجوع</button></div>`;
+const head=t=>`<div class="row"><h2>${t}</h2><button class="b g" onclick="goBack()">رجوع</button></div>`;
 const field=(id,l,v)=>`<label>${l}<input id="${id}" value="${esc(v)}"></label>`;
 function home(){
 const tiles=[['info','معلوماتي ومستنداتي','#1d3f8f','<path d="M6 20 30 9l24 11-24 11zM15 26v14c8 8 22 8 30 0V26M54 20v18"/>'],
@@ -361,5 +361,35 @@ if(k=='plan')add(btn('📤 مشاركة الجدول',"App.share(days.map((d,i)=
 if(k=='tools')add(`<div class="box" style="text-align:center"><h3>عداد عام</h3><h1 id="cn">0</h1>${btn('+1',"$('cn').textContent++")}${btn('-1',"$('cn').textContent--")}</div>`+card('conv','🔄','التحويلات')+card('health','❤️','الصحة والحساب'));
 if(k=='social')add(Object.entries(social).filter(x=>x[1]).map(([n,v])=>btn('📤 مشاركة '+n,`App.share(social['${n}'])`)).join(''))};
 onhashchange=route;rad();route();
+</script>
+<style>
+.id.match{background:var(--card);color:var(--ink);border:1px solid var(--line)}.id.own{background:var(--idc)}
+.id .av{border:var(--fw,0px) var(--fs,solid) var(--fc,#d9a93e);box-shadow:var(--sh,none)}.av-arch .id .av{border-radius:50% 50% 14px 14px}
+</style>
+<script>
+function goBack(){history.length>1?history.back():location.hash='home'}
+const P=Object.assign({fw:0,fs:'solid',fc:'#d9a93e',sh:0,card:'',idc:'#1d3f8f',colors:{},order:[]},load('p2',{}));KEYS.push('p2');
+const keepP=()=>{save('p2',P);look()};
+const look2=look;look=function(){look2();const s=document.documentElement.style;s.setProperty('--fw',P.fw+'px');s.setProperty('--fs',P.fs);s.setProperty('--fc',P.fc);s.setProperty('--idc',P.idc);s.setProperty('--sh',P.sh?'0 0 0 4px #fff5,0 8px 18px #0008':'none');document.body.classList.toggle('av-arch',ui.avs=='arch')};
+Object.assign(lists,{lessons:['🧠','ملخصات الدروس',['الدرس','الملخص']],qs:['❔','أسئلة للأستاذ',['السؤال','المادة']],tasksw:['🗒️','تقرير العمل اليومي',['اليوم','ما أنجزته','ما تبقى']],expw:['🧳','مصاريف العمل',['البند','المبلغ']],servers:['🖥️','المشاريع والمستودعات',['الاسم','الرابط','ملاحظة']],cheats:['📄','ملاحظات برمجية',['الموضوع','الشرح']],workout:['🏋️','التمارين',['التمرين','المدة أو العدد']],car:['🚗','صيانة السيارة',['الصيانة','التاريخ','التكلفة']],gifts:['💝','أعياد الميلاد',['الاسم','التاريخ']],watchl:['🎬','قائمة المشاهدة',['العنوان','ملاحظة']],passport:['🪪','مواعيد تجديد الأوراق',['الورقة','تاريخ الانتهاء']],reading:['📘','قراءاتي',['الكتاب','وصلت إلى صفحة']]});
+hubs.study[2].push('lessons','qs','reading');hubs.work[2].push('tasksw','expw');hubs.dev[2].push('servers','cheats');hubs.life[2].push('workout','car','gifts','watchl','passport');
+hubCats.study['المذاكرة'].push('lessons','qs','reading');hubCats.work['الدوام'].push('tasksw','expw');hubCats.dev['المتابعة'].push('servers','cheats');hubCats.life['الصحة'].push('workout');hubCats.life['التنظيم'].push('car','gifts','watchl','passport');
+Object.assign(azkar,{'دخول المنزل والخروج':[['بِسْمِ اللَّهِ تَوَكَّلْتُ عَلَى اللَّهِ، وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ',1]],'الطعام':[['بِسْمِ اللَّهِ',1],['الْحَمْدُ لِلَّهِ الَّذِي أَطْعَمَنِي هَذَا وَرَزَقَنِيهِ مِنْ غَيْرِ حَوْلٍ مِنِّي وَلَا قُوَّةٍ',1]],'السفر':[['سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَٰذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ',1]],'الكرب':[['لَا إِلَٰهَ إِلَّا أَنْتَ سُبْحَانَكَ إِنِّي كُنْتُ مِنَ الظَّالِمِينَ',3],['حَسْبُنَا اللَّهُ وَنِعْمَ الْوَكِيلُ',3]]});
+let goMark=0;openS=function(i){save('sura',i);const h='deen~quran~'+i;location.hash.slice(1)==h?route():location.hash=h};
+const quran1=quran;quran=function(){return quran1().replace("openS("+(load('mark',[0])[0])+");document","goMark=1;openS("+(load('mark',[0])[0])+");void document")};
+const home7=home;home=function(){home7();const c=app.querySelector('.id');if(P.card){c.classList.remove('flat','glass','pat');if(P.card!='theme')c.classList.add(P.card)}
+for(const g of app.querySelectorAll('.grid')){const t=[...g.children],id=b=>b.getAttribute('onclick').split("'")[1],pos=b=>{const i=P.order.indexOf(id(b));return i<0?99:i};t.sort((a,b)=>pos(a)-pos(b));for(const b of t){g.append(b);if(P.colors[id(b)])b.style.setProperty('background',P.colors[id(b)],'important')}}};
+function move(k){const o=P.order.length?P.order:Object.keys(names);for(const n of Object.keys(names))if(!o.includes(n))o.push(n);const i=o.indexOf(k);if(i>0)[o[i-1],o[i]]=[o[i],o[i-1]];P.order=o;keepP()}
+const pick=(k,l,o,obj)=>`<label>${l}<select onchange="${obj}.${k}=this.value;${obj=='P'?'keepP()':"save('ui',ui);look()"}">${o.map(x=>`<option value="${x[0]}" ${(obj=='P'?P:ui)[k]==x[0]?'selected':''}>${x[1]}</option>`).join('')}</select></label>`;
+const col=(l,v,on)=>`<label class="row">${l}<input type="color" style="width:70px;height:44px" value="${v}" onchange="${on}"></label>`;
+const sec=(t,h)=>`<details class="sec"><summary>${t}</summary><div class="box">${h}</div></details>`;
+const set7=settings;settings=function(){set7();const top=app.firstElementChild;
+top.insertAdjacentHTML('afterend',sec('🖼️ الصورة الشخصية وإطارها',`${rng('الحجم','av',50,160,76)}${pick('avs','الشكل',[['arch','قوس مثل الأزرار'],['circle','دائرة'],['square','مربع'],['soft','مربع ناعم'],['leaf','ورقة'],['hex','سداسي (بلا إطار كامل)']],'ui')}<label>سُمك الإطار<input type="range" min="0" max="12" value="${P.fw}" oninput="P.fw=+this.value;keepP()"></label>${pick('fs','نوع الإطار',[['solid','متصل'],['dashed','متقطع'],['dotted','منقط'],['double','مزدوج']],'P')}${col('لون الإطار',P.fc,'P.fc=this.value;keepP()')}<label class="row">ظل وهالة<input type="checkbox" style="width:auto" ${P.sh?'checked':''} onchange="P.sh=this.checked?1:0;keepP()"></label>`)
++sec('🎨 لون البطاقة العلوية',`${pick('card','اللون',[['','حسب شكل البطاقة'],['theme','مطابق للأزرار'],['match','مطابق للخلفية'],['own','لون أختاره']],'P')}${col('لوني للبطاقة',P.idc,"P.idc=this.value;P.card='own';keepP()")}`)
++sec('🔲 لون كل زر وترتيبه',Object.entries(names).map(([k,v])=>`<div class="row"><span>${v}</span><span class="row"><button class="b g" onclick="move('${k}');this.textContent='✓'">⬆ قدّم</button><input type="color" style="width:56px;height:40px" value="${P.colors[k]||'#1d3f8f'}" onchange="P.colors['${k}']=this.value;keepP()"></span></div>`).join('')+btn('إرجاع الألوان والترتيب','P.colors={};P.order=[];keepP()')));
+for(const p of app.querySelectorAll(':scope>p'))p.remove();app.insertAdjacentHTML('beforeend','<p>الإصدار 10</p>')};
+const route8=route;route=function(){const[k,t,s]=location.hash.slice(1).split('~');if(k=='deen'&&t){tab=t;sura=s===undefined?-1:+s;deen();add(['asma','qdua','picks','qsearch','occ'].map(x=>card(x,...extra[x])).join(''));navDraw();scrollTo(0,0);if(goMark){goMark=0;document.querySelector('.ay.m')?.scrollIntoView({block:'center'})}}else route8();
+for(const b of app.querySelectorAll('.tabs button')){const m=b.getAttribute('onclick')?.match(/tab='(\w+)'/);if(m)b.onclick=()=>location.hash='deen~'+m[1],b.removeAttribute('onclick')}};
+onhashchange=route;look();route();
 </script>
 </body></html>

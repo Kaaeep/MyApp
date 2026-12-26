@@ -287,4 +287,36 @@ const docs0=docs;docs=async function(){const s=(await db()).transaction('d').obj
 async function openPdf(k,b){const r=(await db()).transaction('d').objectStore('d').get(k);r.onsuccess=()=>{if(!window.App?.pdf)return alertBox('يحتاج الإصدار الثالث');b.nextElementSibling.innerHTML=JSON.parse(App.pdf(r.result.data.split(',')[1])).map(s=>`<img src="${s}">`).join('')||'تعذّر فتح الملف'}}
 const route5=route;route=function(){route5();tr()};onhashchange=route;route();sync();addEventListener('pagehide',sync);document.addEventListener('visibilitychange',sync);
 </script>
+<style>
+.id .av{width:var(--av,76px);height:var(--av,76px)}.av-circle .id .av{border-radius:50%}.av-square .id .av{border-radius:8px}.av-soft .id .av{border-radius:26px}.av-leaf .id .av{border-radius:50% 8px}.av-hex .id .av{border-radius:0;clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%)}
+.av-center .id{flex-direction:column;text-align:center}
+.tile svg{width:var(--ico,60px);height:var(--ico,60px)}
+.cat{margin:20px 0 8px;border-inline-start:5px solid var(--gold);padding-inline-start:10px}.cat+.grid{margin-top:0}
+details.sec{margin:10px 0}details.sec>summary{font:600 18px 'Reem Kufi';background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;cursor:pointer}
+</style>
+<script>
+const sel2=(l,k,o)=>`<label>${l}<select onchange="setUi('${k}',this.value)">${o.map(x=>`<option value="${x[0]}" ${(ui[k]||'')==x[0]?'selected':''}>${x[1]}</option>`).join('')}</select></label>`;
+const rng=(l,k,a,b,d)=>`<label>${l}<input type="range" min="${a}" max="${b}" value="${ui[k]||d}" oninput="ui.${k}=+this.value;save('ui',ui);look()"></label>`;
+const look1=look;look=function(){look1();const r=document.documentElement,b=document.body;r.style.setProperty('--av',(ui.av||76)+'px');r.style.setProperty('--ico',(ui.ico||60)+'px');for(const s of['circle','square','soft','leaf','hex','center'])b.classList.remove('av-'+s);if(ui.avs)b.classList.add('av-'+ui.avs);if(ui.avc)b.classList.add('av-center')};
+Object.assign(lists,{journal:['📔','يومياتي',['اليوم','ماذا حدث']],wish:['🎁','أمنيات الشراء',['الشيء','السعر']],home:['🧹','أعمال المنزل',['المهمة','متى']]});
+hubs.life[2].push('journal','wish','home','~watch','~pick');Object.assign(extra,{watch:['⏲️','ساعة إيقاف'],pick:['🎲','قرار عشوائي']});
+let t0=0,sw;
+pages.watch=()=>`<div class="box" style="text-align:center"><h1 id="sw">0.0</h1>${btn('ابدأ',"t0=Date.now();clearInterval(sw);sw=setInterval(()=>$('sw')&&($('sw').textContent=((Date.now()-t0)/1000).toFixed(1)),100)")}${btn('إيقاف','clearInterval(sw)')}${btn('لفة',"if($('sw'))$('laps').insertAdjacentHTML('afterbegin','<div>'+$('sw').textContent+'</div>')")}<div id="laps"></div></div>`;
+pages.pick=()=>`<div class="box"><textarea id="op" rows="5" placeholder="اكتب كل خيار في سطر"></textarea>${btn('اختر لي',"const a=$('op').value.split('\\n').filter(x=>x.trim());$('pk').textContent=a[Math.random()*a.length|0]||''")}<h2 id="pk"></h2></div>`;
+const groups=[['👤 شخصي',['info','social']],['🕌 ديني',['deen']],['🎓 الدراسة والعمل',['study','work','dev','tasks','plan']],['🏠 يومياتي',['life','notes','money','tools']]];
+const home5=home;home=function(){home5();const g=app.querySelector('.grid'),all=[...g.children],id=b=>b.getAttribute('onclick').split("'")[1];
+const add=(t,a)=>{if(!a.length)return;const h=document.createElement('h3'),d=document.createElement('div');h.className='cat';h.textContent=t;d.className=g.className;d.append(...a);g.before(h,d)};
+add('⭐ المفضلة',all.filter(b=>(ui.fav||[]).includes(id(b))));for(const[t,k]of groups)add(t,all.filter(b=>k.includes(id(b))&&!(ui.fav||[]).includes(id(b))));g.remove();tr()};
+function fold(list){const made={};for(const[title,el]of list){let d=made[title];if(!d){d=made[title]=document.createElement('details');d.className='sec';d.innerHTML=`<summary>${title}</summary>`;app.append(d)}d.append(el)}return made}
+const set5=settings;settings=function(){set5();const boxes=[...app.querySelectorAll(':scope>.box')];for(const p of app.querySelectorAll(':scope>p'))p.remove();
+const kind=b=>{const t=b.textContent;return b.querySelector('input[type=file]')||t.includes('التحديث عبر')?'🔄 التحديث والنسخ الاحتياطي':t.includes('إظهار وإخفاء')?'🏠 الصفحة الرئيسية':t.includes('مسح بيانات')?'🧰 عام':t.includes('English')?'🔒 اللغة والخصوصية':'🎨 المظهر'};
+const made=fold(boxes.map(b=>[kind(b),b]));
+made['🎨 المظهر'].insertAdjacentHTML('beforeend',`<div class="box"><h3>الصورة الشخصية</h3>${rng('حجم الصورة','av',50,150,76)}${sel2('شكل الصورة','avs',[['','قوس'],['circle','دائرة'],['square','مربع'],['soft','مربع ناعم'],['leaf','ورقة'],['hex','سداسي']])}${sel2('مكان الصورة','avc',[['','بجانب الاسم'],['1','في المنتصف']])}${rng('حجم أيقونات الأزرار','ico',32,80,60)}</div>`);
+made['🏠 الصفحة الرئيسية'].insertAdjacentHTML('beforeend',`<div class="box"><h3>المفضلة</h3>${Object.entries(names).map(([k,v])=>`<label class="row">${v}<input type="checkbox" style="width:auto" ${(ui.fav||[]).includes(k)?'checked':''} onchange="ui.fav=(ui.fav||[]).filter(x=>x!='${k}');if(this.checked)ui.fav.push('${k}');save('ui',ui)"></label>`).join('')}</div>`);app.insertAdjacentHTML('beforeend','<p>الإصدار 8</p>')};
+const setUi0=setUi;setUi=function(k,v){const open=[...app.querySelectorAll('details.sec[open]>summary')].map(s=>s.textContent);setUi0(k,v);for(const s of app.querySelectorAll('details.sec>summary'))if(open.includes(s.textContent))s.parentNode.open=true};
+const hubCats={study:{'المتابعة':['homework','exams','~gpa','~absent','~cal'],'المذاكرة':['cards','~quiz','books','words']},work:{'الدوام':['~clock','salary','leave'],'المهام':['meet','jobs','contacts']},dev:{'الأدوات':['~code','cmds','snips','apis'],'المتابعة':['bugs','links','learn']},life:{'المال':['shop','wish','debts','bills'],'الصحة':['meds','meals','~water','~health'],'التنظيم':['goals','ideas','journal','home','trips','events','~cal','~alarms'],'أدوات':['~charts','~draw','~conv','~zakat','~watch','~pick']}};
+const route6=route;route=function(){route6();const k=location.hash.slice(1);if(hubCats[k]){const cards=[...app.querySelectorAll(':scope>.box')],list=[];for(const[t,ids]of Object.entries(hubCats[k]))for(const i of ids){const c=cards.find(c=>c.getAttribute('onclick').includes(`'${i[0]=='~'?i.slice(1):'l-'+i}'`));if(c)list.push([t,c])}for(const d of Object.values(fold(list)))d.open=true}
+if(k=='info'){const m=fold([...app.querySelectorAll(':scope>.box')].map((b,i)=>[i?b.textContent.includes('النسبة')?'🧮 الحاسبة':b.textContent.includes('سيرة')?'📄 السيرة الذاتية':'📚 المستندات':'👤 بياناتي الأساسية',b]));const l=$('list');if(l&&m['📚 المستندات'])m['📚 المستندات'].append(l);app.querySelector(':scope>h3')?.remove()}};
+onhashchange=route;look();route();
+</script>
 </body></html>
